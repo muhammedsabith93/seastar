@@ -1,0 +1,460 @@
+"use client";
+
+import { useRef, useState, FormEvent, KeyboardEvent } from "react";
+
+interface ProductItem {
+  category: string;
+  image: string;
+  alt: string;
+  ariaLabel: string;
+}
+
+const PRODUCTS: ProductItem[] = [
+  {
+    category: "Lubricants",
+    image: "/assets/images/lubricants.jpg",
+    alt: "Lubricants and motor oils",
+    ariaLabel: "Request quote for Lubricants",
+  },
+  {
+    category: "Bearings",
+    image: "/assets/images/bearings.svg",
+    alt: "Industrial stainless steel bearings",
+    ariaLabel: "Request quote for Bearings",
+  },
+  {
+    category: "Tools",
+    image: "/assets/images/tools.svg",
+    alt: "Hand tools and workshop equipment",
+    ariaLabel: "Request quote for Tools",
+  },
+  {
+    category: "Marine equipment",
+    image: "/assets/images/marine-equipment.jpg",
+    alt: "Marine propeller and marine bulkhead light",
+    ariaLabel: "Request quote for Marine equipment",
+  },
+  {
+    category: "Chains",
+    image: "/assets/images/chains.svg",
+    alt: "Heavy-duty galvanized steel chains",
+    ariaLabel: "Request quote for Chains",
+  },
+  {
+    category: "Electrical",
+    image: "/assets/images/electrical.svg",
+    alt: "Electrical contactors, breakers, and wires",
+    ariaLabel: "Request quote for Electrical",
+  },
+  {
+    category: "Fasteners",
+    image: "/assets/images/fasteners.jpg",
+    alt: "Stainless steel bolts, nuts, and washers",
+    ariaLabel: "Request quote for Fasteners",
+  },
+  {
+    category: "Paints",
+    image: "/assets/images/paints.jpg",
+    alt: "Industrial and marine paints with brush",
+    ariaLabel: "Request quote for Paints",
+  },
+  {
+    category: "Car spare parts",
+    image: "/assets/images/car-spare-parts.svg",
+    alt: "Automotive brake disc, pads, filters, and spark plugs",
+    ariaLabel: "Request quote for Car spare parts",
+  },
+  {
+    category: "PVC pipes & fittings",
+    image: "/assets/images/pvc-pipes.svg",
+    alt: "Industrial PVC pipes and plumbing fittings",
+    ariaLabel: "Request quote for PVC pipes and fittings",
+  },
+  {
+    category: "Safety items",
+    image: "/assets/images/safety-items.jpg",
+    alt: "Personal protective equipment safety helmet, goggles, gloves, and vest",
+    ariaLabel: "Request quote for Safety items",
+  },
+];
+
+const WORKING_HOURS = [
+  { day: "Monday", time: "8:00 AM – 5:00 PM", closed: false },
+  { day: "Tuesday", time: "8:00 AM – 5:00 PM", closed: false },
+  { day: "Wednesday", time: "8:00 AM – 5:00 PM", closed: false },
+  { day: "Thursday", time: "8:00 AM – 5:00 PM", closed: false },
+  { day: "Friday", time: "Closed", closed: true },
+  { day: "Saturday", time: "8:00 AM – 5:00 PM", closed: false },
+  { day: "Sunday", time: "8:00 AM – 5:00 PM", closed: false },
+];
+
+type FeedbackState =
+  | { type: "idle" }
+  | { type: "error"; message: string }
+  | { type: "success"; name: string; mailtoHref: string };
+
+export default function SeastarLanding() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [products, setProducts] = useState("");
+  const [feedback, setFeedback] = useState<FeedbackState>({ type: "idle" });
+
+  const contactSectionRef = useRef<HTMLElement>(null);
+  const productsFieldRef = useRef<HTMLTextAreaElement>(null);
+
+  const selectCategory = (category: string) => {
+    setProducts((prev) => {
+      const current = prev.trim();
+      if (!current) {
+        return `${category}: `;
+      }
+      if (!current.toLowerCase().includes(category.toLowerCase())) {
+        return `${current}\n${category}: `;
+      }
+      return prev;
+    });
+
+    contactSectionRef.current?.scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => {
+      const el = productsFieldRef.current;
+      if (el) {
+        el.focus();
+        el.setSelectionRange(el.value.length, el.value.length);
+      }
+    }, 450);
+  };
+
+  const handleCardKeyDown = (e: KeyboardEvent<HTMLElement>, category: string) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      selectCategory(category);
+    }
+  };
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedPhone = phone.trim();
+    const trimmedProducts = products.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedProducts) {
+      setFeedback({
+        type: "error",
+        message: "Please fill in your name, email address, and the products you need.",
+      });
+      return;
+    }
+
+    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail);
+    if (!emailValid) {
+      setFeedback({
+        type: "error",
+        message: "Please enter a valid email address.",
+      });
+      return;
+    }
+
+    const subject = encodeURIComponent(`Quotation Request from ${trimmedName}`);
+    const body = encodeURIComponent(
+      `Name: ${trimmedName}\nEmail: ${trimmedEmail}\nPhone: ${trimmedPhone || "N/A"}\n\nProducts & Quantities:\n${trimmedProducts}`
+    );
+
+    setFeedback({
+      type: "success",
+      name: trimmedName,
+      mailtoHref: `mailto:info@seastartradings.com?subject=${subject}&body=${body}`,
+    });
+
+    setName("");
+    setEmail("");
+    setPhone("");
+    setProducts("");
+  };
+
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <>
+      {/* Header */}
+      <header className="site-header">
+        <div className="container header-inner">
+          <a href="#top" className="brand" aria-label="Seastar Tradings Home">
+            <img src="/assets/logo.png" alt="Sea Star Trading Logo" className="brand-logo" />
+            <span className="brand-name">SEASTAR TRADINGS</span>
+          </a>
+          <nav className="header-nav" aria-label="Primary Navigation">
+            <a href="#contact" className="header-cta">
+              Get a quote
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <main id="top">
+        {/* Hero Section */}
+        <section className="hero-section">
+          <div className="container">
+            <h1 className="hero-title">SEASTAR TRADINGS</h1>
+            <p className="hero-subtitle">
+              Your trusted partner for industrial, marine technical support &amp; maintenance supplies.
+            </p>
+            <div className="hero-actions">
+              <a href="#contact" className="btn-primary-link">
+                Request a quotation
+              </a>
+              <a href="#products" className="btn-secondary-link">
+                Browse products
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* What We Supply Section */}
+        <section id="products" className="section">
+          <div className="container">
+            <h2 className="section-title">What we supply</h2>
+            <p className="section-lead">
+              A wide range of quality products at competitive prices, for ships, factories, workshops and vehicles.
+            </p>
+
+            <div className="products-grid">
+              {PRODUCTS.map((item) => (
+                <article
+                  key={item.category}
+                  className="product-card"
+                  data-category={item.category}
+                  tabIndex={0}
+                  role="button"
+                  aria-label={item.ariaLabel}
+                  onClick={() => selectCategory(item.category)}
+                  onKeyDown={(e) => handleCardKeyDown(e, item.category)}
+                >
+                  <div className="product-image-wrap">
+                    <img src={item.image} alt={item.alt} loading="lazy" />
+                  </div>
+                  <h3 className="product-label">{item.category}</h3>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Why Choose Us Section */}
+        <section id="why-us" className="section">
+          <div className="container">
+            <h2 className="section-title">Why choose us</h2>
+            <p className="section-lead">
+              Dependable sourcing and responsive service built for marine vessels, workshops, and industrial buyers.
+            </p>
+
+            <div className="pillars-list">
+              <div className="pillar-item">
+                <h3 className="pillar-title">Quality products</h3>
+                <p className="pillar-desc">
+                  We supply only dependable products that last in demanding conditions.
+                </p>
+              </div>
+
+              <div className="pillar-item">
+                <h3 className="pillar-title">Competitive prices</h3>
+                <p className="pillar-desc">
+                  Fair pricing across every category, with bulk-order options.
+                </p>
+              </div>
+
+              <div className="pillar-item">
+                <h3 className="pillar-title">Reliable service</h3>
+                <p className="pillar-desc">
+                  Prompt quotations, clear communication and on-time delivery.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Working Hours Section */}
+        <section id="hours" className="section">
+          <div className="container">
+            <h2 className="section-title">Working hours</h2>
+            <p className="section-lead">
+              Reach out or visit us during our standard operating hours.
+            </p>
+
+            <div className="hours-table" role="table" aria-label="Working Hours">
+              {WORKING_HOURS.map((row) => (
+                <div key={row.day} className="hours-row" role="row">
+                  <span className="hours-day" role="cell">
+                    {row.day}
+                  </span>
+                  <span className={`hours-time${row.closed ? " is-closed" : ""}`} role="cell">
+                    {row.time}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Find Us Section */}
+        <section id="find-us" className="section">
+          <div className="container">
+            <h2 className="section-title">Find us</h2>
+            <p className="section-lead">
+              3450 Al Amir Muhammad Ibn Abdul Aziz, Ad Danah, Ras Tanura 32817, Saudi Arabia
+            </p>
+
+            <div className="map-box">
+              <iframe
+                className="map-iframe"
+                title="Seastar Tradings Location Map"
+                src="https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s26.706788,50.0645255!6i16!3m1!1sen!5m1!1sen"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* Contact Us Section */}
+        <section id="contact" ref={contactSectionRef} className="section contact-section">
+          <div className="container">
+            <h2 className="section-title section-title-muted">Contact us</h2>
+            <p className="section-lead">
+              Tell us what you need and we will send a quotation.
+            </p>
+
+            <div className="contact-details">
+              <div className="contact-item">
+                <span className="contact-label">PHONE</span>
+                <a href="tel:+966502902860" className="contact-value">
+                  +966 50 290 2860
+                </a>
+              </div>
+              <div className="contact-item">
+                <span className="contact-label">EMAIL</span>
+                <a href="mailto:info@seastartradings.com" className="contact-value">
+                  info@seastartradings.com
+                </a>
+              </div>
+              <div className="contact-item">
+                <span className="contact-label">ADDRESS</span>
+                <p className="contact-value">
+                  3437, 10 STREET,
+                  <br />
+                  Ad Danah District, 6810,
+                  <br />
+                  Ras Tanurah, 32817, Kingdom of Saudi Arabia
+                </p>
+              </div>
+            </div>
+
+            <form id="quote-form" className="quote-form" onSubmit={handleSubmit} noValidate>
+              <div className="form-group">
+                <label htmlFor="customer-name" className="sr-only">
+                  Your name
+                </label>
+                <input
+                  type="text"
+                  id="customer-name"
+                  name="name"
+                  placeholder="Your name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                />
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="customer-email" className="sr-only">
+                  Email address
+                </label>
+                <input
+                  type="email"
+                  id="customer-email"
+                  name="email"
+                  placeholder="Email address"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="customer-phone" className="sr-only">
+                  Phone number
+                </label>
+                <input
+                  type="tel"
+                  id="customer-phone"
+                  name="phone"
+                  placeholder="Phone number"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                />
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="customer-products" className="sr-only">
+                  Products and quantities you need
+                </label>
+                <textarea
+                  ref={productsFieldRef}
+                  id="customer-products"
+                  name="products"
+                  rows={4}
+                  placeholder="Products and quantities you need"
+                  value={products}
+                  onChange={(e) => setProducts(e.target.value)}
+                  required
+                />
+              </div>
+
+              <div className="form-actions">
+                <button type="submit" className="btn-submit">
+                  Send request
+                </button>
+              </div>
+
+              {feedback.type !== "idle" && (
+                <div
+                  id="form-feedback"
+                  className={`form-feedback ${feedback.type === "success" ? "is-success" : "is-error"}`}
+                  role="status"
+                  aria-live="polite"
+                >
+                  {feedback.type === "error" ? (
+                    feedback.message
+                  ) : (
+                    <>
+                      Thank you, <strong>{feedback.name}</strong>! Your quotation request is ready.{" "}
+                      <a
+                        href={feedback.mailtoHref}
+                        style={{ textDecoration: "underline", fontWeight: 600 }}
+                      >
+                        Click here to send via email client
+                      </a>
+                      .
+                    </>
+                  )}
+                </div>
+              )}
+            </form>
+          </div>
+        </section>
+      </main>
+
+      {/* Footer */}
+      <footer className="site-footer">
+        <div className="container">
+          <p className="footer-text">
+            &copy; {currentYear} Seastar Tradings. Your one-stop shop for industrial &amp; marine supplies.
+          </p>
+        </div>
+      </footer>
+    </>
+  );
+}

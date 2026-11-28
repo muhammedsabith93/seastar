@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#ffffff"/>
+  <defs>
+    <linearGradient id="steelOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="35%" stop-color="#cbd5e1"/>
+      <stop offset="65%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="steelInner" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="50%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <radialGradient id="ballGrad" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </radialGradient>
+    <filter id="dropShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <!-- Left Large Bearing -->
+  <g transform="translate(132, 138)" filter="url(#dropShadow)">
+    <circle r="76" fill="url(#steelOuter)" stroke="#64748b" stroke-width="2"/>
+    <circle r="60" fill="#1e293b"/>
+    <circle r="56" fill="#475569"/>
+    <!-- 10 Balls -->
+    <g>
+      <circle cx="0" cy="-47" r="10.5" fill="url(#ballGrad)"/>
+      <circle cx="27.6" cy="-38" r="10.5" fill="url(#ballGrad)"/>
+      <circle cx="44.7" cy="-14.5" r="10.5" fill="url(#ballGrad)"/>
+      <circle cx="44.7" cy="14.5" r="10.5" fill="url(#ballGrad)"/>
+      <circle cx="27.6" cy="38" r="10.5" fill="url(#ballGrad)"/>
+      <circle cx="0" cy="47" r="10.5" fill="url(#ballGrad)"/>
+      <circle cx="-27.6" cy="38" r="10.5" fill="url(#ballGrad)"/>
+      <circle cx="-44.7" cy="14.5" r="10.5" fill="url(#ballGrad)"/>
+      <circle cx="-44.7" cy="-14.5" r="10.5" fill="url(#ballGrad)"/>
+      <circle cx="-27.6" cy="-38" r="10.5" fill="url(#ballGrad)"/>
+    </g>
+    <circle r="35" fill="url(#steelInner)" stroke="#64748b" stroke-width="1.5"/>
+    <circle r="21" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  </g>
+
+  <!-- Right Medium Bearing -->
+  <g transform="translate(274, 108)" filter="url(#dropShadow)">
+    <circle r="58" fill="url(#steelOuter)" stroke="#64748b" stroke-width="1.8"/>
+    <circle r="45" fill="#1e293b"/>
+    <circle r="42" fill="#475569"/>
+    <g>
+      <circle cx="0" cy="-35" r="8" fill="url(#ballGrad)"/>
+      <circle cx="24.7" cy="-24.7" r="8" fill="url(#ballGrad)"/>
+      <circle cx="35" cy="0" r="8" fill="url(#ballGrad)"/>
+      <circle cx="24.7" cy="24.7" r="8" fill="url(#ballGrad)"/>
+      <circle cx="0" cy="35" r="8" fill="url(#ballGrad)"/>
+      <circle cx="-24.7" cy="24.7" r="8" fill="url(#ballGrad)"/>
+      <circle cx="-35" cy="0" r="8" fill="url(#ballGrad)"/>
+      <circle cx="-24.7" cy="-24.7" r="8" fill="url(#ballGrad)"/>
+    </g>
+    <circle r="26" fill="url(#steelInner)" stroke="#64748b" stroke-width="1.5"/>
+    <circle r="15" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/>
+  </g>
+
+  <!-- Bottom Front Small Bearing -->
+  <g transform="translate(232, 206)" filter="url(#dropShadow)">
+    <circle r="44" fill="url(#steelOuter)" stroke="#64748b" stroke-width="1.6"/>
+    <circle r="34" fill="#1e293b"/>
+    <circle r="31" fill="#475569"/>
+    <g>
+      <circle cx="0" cy="-26" r="6.5" fill="url(#ballGrad)"/>
+      <circle cx="18.4" cy="-18.4" r="6.5" fill="url(#ballGrad)"/>
+      <circle cx="26" cy="0" r="6.5" fill="url(#ballGrad)"/>
+      <circle cx="18.4" cy="18.4" r="6.5" fill="url(#ballGrad)"/>
+      <circle cx="0" cy="26" r="6.5" fill="url(#ballGrad)"/>
+      <circle cx="-18.4" cy="18.4" r="6.5" fill="url(#ballGrad)"/>
+      <circle cx="-26" cy="0" r="6.5" fill="url(#ballGrad)"/>
+      <circle cx="-18.4" cy="-18.4" r="6.5" fill="url(#ballGrad)"/>
+    </g>
+    <circle r="19" fill="url(#steelInner)" stroke="#64748b" stroke-width="1.2"/>
+    <circle r="11" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  </g>
+</svg>
