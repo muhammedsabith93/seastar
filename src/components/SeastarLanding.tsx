@@ -262,10 +262,10 @@ export default function SeastarLanding() {
         <section className="hero-section">
           <div className="container">
             <h1 className="hero-title">SEASTAR TRADINGS</h1>
-            <p className="hero-subtitle" style={{ fontWeight: 700 }}>
+            <p className="hero-subtitle">
               Your Trusted Partner in Marine &amp; Industrial Supplies
             </p>
-            <p className="hero-subtitle" style={{ marginTop: "0.75rem" }}>
+            <p className="hero-description">
               SEASTAR TRADINGS is a professional trading and supply company specializing in marine, industrial, automotive, and workshop supplies. We are committed to delivering quality products, competitive pricing, and reliable sourcing solutions to meet our customers&apos; diverse needs.
             </p>
             <div className="hero-actions">
@@ -316,9 +316,6 @@ export default function SeastarLanding() {
             <p className="section-lead">
               Quality, Reliability &amp; Customer Satisfaction — We focus on quality assurance, competitive pricing, prompt quotations, and timely delivery, ensuring dependable service and long-term customer relationships.
             </p>
-            <p className="section-lead" style={{ marginTop: "0.75rem", fontWeight: 600 }}>
-              Our Promise: Your Reliable Partner for Quality Supplies and Professional Service.
-            </p>
 
             <div className="pillars-list">
               <div className="pillar-item">
@@ -342,6 +339,10 @@ We prioritize quick quotations, clear communication, and timely delivery to ensu
                 </p>
               </div>
             </div>
+
+            <p className="section-lead" style={{ marginTop: "1.5rem", fontWeight: 600 }}>
+              Our Promise: Your Reliable Partner for Quality Supplies and Professional Service.
+            </p>
           </div>
         </section>
 
