@@ -313,7 +313,7 @@ export default function SeastarLanding() {
           <div className="container">
             <h2 className="section-title">Working hours</h2>
             <p className="section-lead">
-              Reach out or visit us during our standard operating hours.
+             We are available during the following business hours. Feel free to contact us or visit our office during these times.
             </p>
 
             <div className="hours-table" role="table" aria-label="Working Hours">
@@ -357,7 +357,7 @@ export default function SeastarLanding() {
           <div className="container">
             <h2 className="section-title section-title-muted">Contact us</h2>
             <p className="section-lead">
-              Tell us what you need and we will send a quotation.
+      Tell us what you’re looking for, and our team will provide you with a competitive quotation tailored to your requirements.
             </p>
 
             <div className="contact-details">
