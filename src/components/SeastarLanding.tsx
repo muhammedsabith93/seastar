@@ -29,7 +29,7 @@ const PRODUCTS: ProductItem[] = [
     ariaLabel: "Request quote for Tools",
   },
   {
-    category: "Marine equipment",
+    category: "Marine Equipments",
     image: "/assets/images/marine-equipment.jpg",
     alt: "Marine propeller and marine bulkhead light",
     ariaLabel: "Request quote for Marine equipment",
@@ -41,7 +41,7 @@ const PRODUCTS: ProductItem[] = [
     ariaLabel: "Request quote for Chains",
   },
   {
-    category: "Electrical",
+    category: "Electrical Supplies",
     image: "/assets/images/electrical.svg",
     alt: "Electrical contactors, breakers, and wires",
     ariaLabel: "Request quote for Electrical",
@@ -53,13 +53,13 @@ const PRODUCTS: ProductItem[] = [
     ariaLabel: "Request quote for Fasteners",
   },
   {
-    category: "Paints",
+    category: "Paints&Coatings",
     image: "/assets/images/paints.jpg",
     alt: "Industrial and marine paints with brush",
     ariaLabel: "Request quote for Paints",
   },
   {
-    category: "Car spare parts",
+    category: "Automotive spare parts",
     image: "/assets/images/car-spare-parts.svg",
     alt: "Automotive brake disc, pads, filters, and spark plugs",
     ariaLabel: "Request quote for Car spare parts",
@@ -71,7 +71,7 @@ const PRODUCTS: ProductItem[] = [
     ariaLabel: "Request quote for PVC pipes and fittings",
   },
   {
-    category: "Safety items",
+    category: "Safety Equipments",
     image: "/assets/images/safety-items.jpg",
     alt: "Personal protective equipment safety helmet, goggles, gloves, and vest",
     ariaLabel: "Request quote for Safety items",
@@ -99,7 +99,16 @@ export default function SeastarLanding() {
   const [phone, setPhone] = useState("");
   const [products, setProducts] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isDark, setIsDark] = useState(false);
   const [feedback, setFeedback] = useState<FeedbackState>({ type: "idle" });
+
+  const toggleTheme = () => {
+    setIsDark((prev) => {
+      const next = !prev;
+      document.documentElement.setAttribute("data-theme", next ? "dark" : "light");
+      return next;
+    });
+  };
 
   const contactSectionRef = useRef<HTMLElement>(null);
   const productsFieldRef = useRef<HTMLTextAreaElement>(null);
@@ -219,6 +228,31 @@ export default function SeastarLanding() {
             <a href="#contact" className="header-cta">
               Get a quote
             </a>
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={toggleTheme}
+              aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+              title={isDark ? "Switch to light theme" : "Switch to dark theme"}
+            >
+              {isDark ? (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="5" />
+                  <line x1="12" y1="1" x2="12" y2="3" />
+                  <line x1="12" y1="21" x2="12" y2="23" />
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                  <line x1="1" y1="12" x2="3" y2="12" />
+                  <line x1="21" y1="12" x2="23" y2="12" />
+                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                </svg>
+              ) : (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+              )}
+            </button>
           </nav>
         </div>
       </header>
@@ -228,11 +262,11 @@ export default function SeastarLanding() {
         <section className="hero-section">
           <div className="container">
             <h1 className="hero-title">SEASTAR TRADINGS</h1>
-            <p className="hero-subtitle">
-
-              Your Trusted Partner for Industrial  &amp;  Marine Supplies, Technical Support and Maintenance Solutions.
-
-
+            <p className="hero-subtitle" style={{ fontWeight: 700 }}>
+              Your Trusted Partner in Marine &amp; Industrial Supplies
+            </p>
+            <p className="hero-subtitle" style={{ marginTop: "0.75rem" }}>
+              SEASTAR TRADINGS is a professional trading and supply company specializing in marine, industrial, automotive, and workshop supplies. We are committed to delivering quality products, competitive pricing, and reliable sourcing solutions to meet our customers&apos; diverse needs.
             </p>
             <div className="hero-actions">
               <a href="#contact" className="btn-primary-link">
@@ -248,9 +282,9 @@ export default function SeastarLanding() {
         {/* What We Supply Section */}
         <section id="products" className="section">
           <div className="container">
-            <h2 className="section-title">What we supply</h2>
+            <h2 className="section-title">OUR PRODUCTS &amp; SERVICES</h2>
             <p className="section-lead">
-              A wide range of High quality products at competitive prices for ships, factories, workshops and vehicles.
+              Comprehensive Supply Solutions — We offer a wide range of products, including:
             </p>
 
             <div className="products-grid">
@@ -278,30 +312,33 @@ export default function SeastarLanding() {
         {/* Why Choose Us Section */}
         <section id="why-us" className="section">
           <div className="container">
-            <h2 className="section-title">Why choose us</h2>
+            <h2 className="section-title">OUR COMMITMENT</h2>
             <p className="section-lead">
-              Dependable sourcing and responsive service built for marine vessels, workshops, and industrial buyers.
+              Quality, Reliability &amp; Customer Satisfaction — We focus on quality assurance, competitive pricing, prompt quotations, and timely delivery, ensuring dependable service and long-term customer relationships.
+            </p>
+            <p className="section-lead" style={{ marginTop: "0.75rem", fontWeight: 600 }}>
+              Our Promise: Your Reliable Partner for Quality Supplies and Professional Service.
             </p>
 
             <div className="pillars-list">
               <div className="pillar-item">
                 <h3 className="pillar-title">Quality products</h3>
                 <p className="pillar-desc">
-                  We supply only dependable products that last in demanding conditions.
+                 We source high-quality, reliable products designed to perform efficiently even in demanding working environments.
                 </p>
               </div>
 
               <div className="pillar-item">
                 <h3 className="pillar-title">Competitive prices</h3>
                 <p className="pillar-desc">
-                  Fair pricing across every category, with bulk-order options.
+                We offer competitive prices across all product categories, with flexible pricing options for bulk orders.
                 </p>
               </div>
 
               <div className="pillar-item">
                 <h3 className="pillar-title">Reliable service</h3>
                 <p className="pillar-desc">
-                  Prompt quotations, clear communication and on-time delivery.
+We prioritize quick quotations, clear communication, and timely delivery to ensure a smooth and dependable customer experience.
                 </p>
               </div>
             </div>
