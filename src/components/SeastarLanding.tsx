@@ -91,13 +91,14 @@ const WORKING_HOURS = [
 type FeedbackState =
   | { type: "idle" }
   | { type: "error"; message: string }
-  | { type: "success"; name: string; mailtoHref: string };
+  | { type: "success"; name: string };
 
 export default function SeastarLanding() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [products, setProducts] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<FeedbackState>({ type: "idle" });
 
   const contactSectionRef = useRef<HTMLElement>(null);
@@ -132,7 +133,7 @@ export default function SeastarLanding() {
     }
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     const trimmedName = name.trim();
@@ -157,21 +158,50 @@ export default function SeastarLanding() {
       return;
     }
 
-    const subject = encodeURIComponent(`Quotation Request from ${trimmedName}`);
-    const body = encodeURIComponent(
-      `Name: ${trimmedName}\nEmail: ${trimmedEmail}\nPhone: ${trimmedPhone || "N/A"}\n\nProducts & Quantities:\n${trimmedProducts}`
-    );
+    setIsSubmitting(true);
+    setFeedback({ type: "idle" });
 
-    setFeedback({
-      type: "success",
-      name: trimmedName,
-      mailtoHref: `mailto:info@seastartradings.com?subject=${subject}&body=${body}`,
-    });
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          phone: trimmedPhone,
+          products: trimmedProducts,
+        }),
+      });
 
-    setName("");
-    setEmail("");
-    setPhone("");
-    setProducts("");
+      const data = (await response.json().catch(() => ({}))) as { error?: string };
+
+      if (!response.ok) {
+        setFeedback({
+          type: "error",
+          message: data.error || "Failed to send your request. Please try again.",
+        });
+        return;
+      }
+
+      setFeedback({
+        type: "success",
+        name: trimmedName,
+      });
+
+      setName("");
+      setEmail("");
+      setPhone("");
+      setProducts("");
+    } catch {
+      setFeedback({
+        type: "error",
+        message: "Network error. Please check your connection and try again.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const currentYear = new Date().getFullYear();
@@ -199,7 +229,10 @@ export default function SeastarLanding() {
           <div className="container">
             <h1 className="hero-title">SEASTAR TRADINGS</h1>
             <p className="hero-subtitle">
-              Your trusted partner for industrial, marine technical support &amp; maintenance supplies.
+
+              Your Trusted Partner for Industrial  &amp;  Marine Supplies, Technical Support and Maintenance Solutions.
+
+
             </p>
             <div className="hero-actions">
               <a href="#contact" className="btn-primary-link">
@@ -217,7 +250,7 @@ export default function SeastarLanding() {
           <div className="container">
             <h2 className="section-title">What we supply</h2>
             <p className="section-lead">
-              A wide range of quality products at competitive prices, for ships, factories, workshops and vehicles.
+              A wide range of High quality products at competitive prices for ships, factories, workshops and vehicles.
             </p>
 
             <div className="products-grid">
@@ -414,8 +447,8 @@ export default function SeastarLanding() {
               </div>
 
               <div className="form-actions">
-                <button type="submit" className="btn-submit">
-                  Send request
+                <button type="submit" className="btn-submit" disabled={isSubmitting}>
+                  {isSubmitting ? "Sending..." : "Send Request"}
                 </button>
               </div>
 
@@ -430,14 +463,8 @@ export default function SeastarLanding() {
                     feedback.message
                   ) : (
                     <>
-                      Thank you, <strong>{feedback.name}</strong>! Your quotation request is ready.{" "}
-                      <a
-                        href={feedback.mailtoHref}
-                        style={{ textDecoration: "underline", fontWeight: 600 }}
-                      >
-                        Click here to send via email client
-                      </a>
-                      .
+                      Thank you, <strong>{feedback.name}</strong>! Your quotation request has been sent to{" "}
+                      <strong>info@seastartradings.com</strong>.
                     </>
                   )}
                 </div>
@@ -451,7 +478,7 @@ export default function SeastarLanding() {
       <footer className="site-footer">
         <div className="container">
           <p className="footer-text">
-            &copy; {currentYear} Seastar Tradings. Your one-stop shop for industrial &amp; marine supplies.
+            &copy; {currentYear} Seastar Trading. Your one-stop shop for industrial &amp; marine supplies.
           </p>
         </div>
       </footer>
