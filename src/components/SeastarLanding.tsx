@@ -233,15 +233,6 @@ export default function SeastarLanding() {
             <span className="brand-name">SEASTAR TRADINGS</span>
           </a>
           <nav className="header-nav" aria-label="Primary Navigation">
-            <a href="#products" className="header-link">
-              Products
-            </a>
-            <a href="#why-us" className="header-link">
-              Commitment
-            </a>
-            <a href="#hours" className="header-link">
-              Hours
-            </a>
             <a href="#contact" className="header-cta">
               Get a quote
             </a>

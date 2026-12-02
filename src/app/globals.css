@@ -290,9 +290,21 @@ a {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(25, 4, 75, 0.96);
+  background-color: #ffffff;
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--color-border);
+}
+
+[data-theme="dark"] .site-header {
+  background-color: var(--color-bg);
+}
+
+.brand-name {
+  color: #038738;
+}
+
+[data-theme="dark"] .brand-name {
+  color: #ffffff;
 }
 
 .header-inner {
