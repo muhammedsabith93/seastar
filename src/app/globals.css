@@ -33,16 +33,16 @@
 }
 
 [data-theme="dark"] .hero-title {
-  color: #fffb00;
+  color: #035810;
 }
 
 [data-theme="dark"] .hero-subtitle {
-  color: #f3ff74;
+  color: #027813;
   font-weight: 730;
 }
 
 [data-theme="dark"] .hero-description {
-  color: #ffffff;
+  color: #05336e;
   margin-top: 0.75rem;
 }
 
@@ -55,7 +55,7 @@
   color: #fff88f;
 };
 [data-theme="dark"] .product-label {
-  color: #090351;
+  color: #fff88f;
 }
 
 [data-theme="dark"] #hours .section-lead {
@@ -96,7 +96,7 @@
 }
 
 [data-theme="dark"] .header-cta:hover {
-  background-color: #ffffff;
+  background-color: #026b2c;
   color: #ffffff;
 }
 
@@ -256,7 +256,7 @@ a {
 
 .hero-section .container {
   padding: 56px 40px;
-  background: linear-gradient(135deg, #001c42 20%, #00003d 55%);
+  background: linear-gradient(135deg, #e6effc 0%, #f1f6fe 55%, #e7f4ec 100%);
   border: 1px solid #d5e2f5;
   border-radius: 14px;
 }
