@@ -18,13 +18,13 @@ const PRODUCTS: ProductItem[] = [
   },
   {
     category: "Bearings",
-    image: "/assets/images/bearings.svg",
+    image: "/assets/images/bearings.jpg",
     alt: "Industrial stainless steel bearings",
     ariaLabel: "Request quote for Bearings",
   },
   {
     category: "Tools",
-    image: "/assets/images/tools.svg",
+    image: "/assets/images/tools.jpg",
     alt: "Hand tools and workshop equipment",
     ariaLabel: "Request quote for Tools",
   },
@@ -42,7 +42,7 @@ const PRODUCTS: ProductItem[] = [
   },
   {
     category: "Electrical Supplies",
-    image: "/assets/images/electrical.svg",
+    image: "/assets/images/electrical.jpg",
     alt: "Electrical contactors, breakers, and wires",
     ariaLabel: "Request quote for Electrical",
   },
@@ -60,13 +60,13 @@ const PRODUCTS: ProductItem[] = [
   },
   {
     category: "Automotive spare parts",
-    image: "/assets/images/car-spare-parts.svg",
+    image: "/assets/images/car-spare-parts.png",
     alt: "Automotive brake disc, pads, filters, and spark plugs",
     ariaLabel: "Request quote for Car spare parts",
   },
   {
     category: "PVC pipes & fittings",
-    image: "/assets/images/pvc-pipes.svg",
+    image: "/assets/images/pvc-pipes.jpg",
     alt: "Industrial PVC pipes and plumbing fittings",
     ariaLabel: "Request quote for PVC pipes and fittings",
   },
