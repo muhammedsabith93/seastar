@@ -159,7 +159,133 @@ a {
   padding: 0 24px;
 }
 
-/* Header */
+.header-link {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--color-text-dark);
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.header-link:hover {
+  background-color: #f1f5f9;
+}
+
+[data-theme="dark"] .header-link {
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .header-link:hover {
+  background-color: #1e3a5f;
+  color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .header-link {
+    display: none;
+  }
+}
+
+.products-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.products-search-wrap {
+  flex: 1 1 260px;
+  max-width: 380px;
+}
+
+.products-search {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--color-text-dark);
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.products-search:focus {
+  border-color: var(--color-navy);
+  box-shadow: 0 0 0 3px rgba(18, 49, 99, 0.12);
+}
+
+[data-theme="dark"] .products-search {
+  background-color: #112240;
+  border-color: #2b4c7e;
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .products-search::placeholder {
+  color: #94a3b8;
+}
+
+.products-hint {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+}
+
+.products-empty {
+  padding: 24px;
+  text-align: center;
+  color: var(--color-text-muted);
+  border: 1px dashed var(--color-border);
+  border-radius: 10px;
+}
+
+.products-clear-btn {
+  background: none;
+  border: none;
+  color: var(--color-blue-accent);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: inherit;
+}
+
+[data-theme="dark"] .products-clear-btn {
+  color: #60a5fa;
+}
+
+.scroll-top-btn {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: none;
+  background-color: var(--color-navy);
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(12, 34, 70, 0.28);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  z-index: 50;
+}
+
+.scroll-top-btn:hover {
+  transform: translateY(-2px);
+  background-color: var(--color-navy-dark);
+}
+
+[data-theme="dark"] .scroll-top-btn {
+  background-color: #038738;
+}
+
+[data-theme="dark"] .scroll-top-btn:hover {
+  background-color: #026b2c;
+}
 .site-header {
   position: sticky;
   top: 0;

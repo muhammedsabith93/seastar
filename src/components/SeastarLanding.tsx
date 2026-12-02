@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, FormEvent, KeyboardEvent } from "react";
+import { useRef, useState, useEffect, FormEvent, KeyboardEvent } from "react";
 
 interface ProductItem {
   category: string;
@@ -94,7 +94,21 @@ export default function SeastarLanding() {
   const [products, setProducts] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isDark, setIsDark] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [showScrollTop, setShowScrollTop] = useState(false);
   const [feedback, setFeedback] = useState<FeedbackState>({ type: "idle" });
+
+  useEffect(() => {
+    const onScroll = () => {
+      setShowScrollTop(window.scrollY > 400);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const filteredProducts = PRODUCTS.filter((item) =>
+    item.category.toLowerCase().includes(searchQuery.trim().toLowerCase())
+  );
 
   const toggleTheme = () => {
     setIsDark((prev) => {
@@ -219,6 +233,15 @@ export default function SeastarLanding() {
             <span className="brand-name">SEASTAR TRADINGS</span>
           </a>
           <nav className="header-nav" aria-label="Primary Navigation">
+            <a href="#products" className="header-link">
+              Products
+            </a>
+            <a href="#why-us" className="header-link">
+              Commitment
+            </a>
+            <a href="#hours" className="header-link">
+              Hours
+            </a>
             <a href="#contact" className="header-cta">
               Get a quote
             </a>
@@ -281,25 +304,52 @@ export default function SeastarLanding() {
               Comprehensive Supply Solutions — We offer a wide range of products, including:
             </p>
 
-            <div className="products-grid">
-              {PRODUCTS.map((item) => (
-                <article
-                  key={item.category}
-                  className="product-card"
-                  data-category={item.category}
-                  tabIndex={0}
-                  role="button"
-                  aria-label={item.ariaLabel}
-                  onClick={() => selectCategory(item.category)}
-                  onKeyDown={(e) => handleCardKeyDown(e, item.category)}
-                >
-                  <div className="product-image-wrap">
-                    <img src={item.image} alt={item.alt} loading="lazy" />
-                  </div>
-                  <h3 className="product-label">{item.category}</h3>
-                </article>
-              ))}
+            <div className="products-toolbar">
+              <div className="products-search-wrap">
+                <input
+                  type="search"
+                  className="products-search"
+                  placeholder="Search products (e.g. Bearings, Tools, Marine)..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  aria-label="Search products"
+                />
+              </div>
+              <span className="products-hint">Click any item to add it to your quote</span>
             </div>
+
+            {filteredProducts.length > 0 ? (
+              <div className="products-grid">
+                {filteredProducts.map((item) => (
+                  <article
+                    key={item.category}
+                    className="product-card"
+                    data-category={item.category}
+                    tabIndex={0}
+                    role="button"
+                    aria-label={item.ariaLabel}
+                    onClick={() => selectCategory(item.category)}
+                    onKeyDown={(e) => handleCardKeyDown(e, item.category)}
+                  >
+                    <div className="product-image-wrap">
+                      <img src={item.image} alt={item.alt} loading="lazy" />
+                    </div>
+                    <h3 className="product-label">{item.category}</h3>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <p className="products-empty">
+                No products matched &ldquo;{searchQuery}&rdquo;.{" "}
+                <button
+                  type="button"
+                  className="products-clear-btn"
+                  onClick={() => setSearchQuery("")}
+                >
+                  Show all products
+                </button>
+              </p>
+            )}
           </div>
         </section>
 
@@ -514,6 +564,18 @@ We prioritize quick quotations, clear communication, and timely delivery to ensu
           </p>
         </div>
       </footer>
+
+      {showScrollTop && (
+        <button
+          type="button"
+          className="scroll-top-btn"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label="Back to top"
+          title="Back to top"
+        >
+          ↑
+        </button>
+      )}
     </>
   );
 }
