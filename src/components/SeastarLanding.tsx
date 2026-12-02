@@ -35,12 +35,6 @@ const PRODUCTS: ProductItem[] = [
     ariaLabel: "Request quote for Marine equipment",
   },
   {
-    category: "Chains",
-    image: "/assets/images/chains.svg",
-    alt: "Heavy-duty galvanized steel chains",
-    ariaLabel: "Request quote for Chains",
-  },
-  {
     category: "Electrical Supplies",
     image: "/assets/images/electrical.jpg",
     alt: "Electrical contactors, breakers, and wires",
