@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef, useState, useEffect, FormEvent, KeyboardEvent } from "react";
+import Navbar from "./Navbar";
+import Hero from "./Hero";
 
 interface ProductItem {
   category: string;
@@ -225,67 +227,10 @@ export default function SeastarLanding() {
 
   return (
     <>
-      {/* Header */}
-      <header className="site-header">
-        <div className="container header-inner">
-          <a href="#top" className="brand" aria-label="Seastar Tradings Home">
-            <img src="/assets/logo.png" alt="Sea Star Trading Logo" className="brand-logo" />
-            <span className="brand-name">SEASTAR TRADINGS</span>
-          </a>
-          <nav className="header-nav" aria-label="Primary Navigation">
-            <a href="#contact" className="header-cta">
-              Get a quote
-            </a>
-            <button
-              type="button"
-              className="theme-toggle"
-              onClick={toggleTheme}
-              aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-              title={isDark ? "Switch to light theme" : "Switch to dark theme"}
-            >
-              {isDark ? (
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="5" />
-                  <line x1="12" y1="1" x2="12" y2="3" />
-                  <line x1="12" y1="21" x2="12" y2="23" />
-                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-                  <line x1="1" y1="12" x2="3" y2="12" />
-                  <line x1="21" y1="12" x2="23" y2="12" />
-                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-                </svg>
-              ) : (
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                </svg>
-              )}
-            </button>
-          </nav>
-        </div>
-      </header>
+      <Navbar isDark={isDark} onToggleTheme={toggleTheme} />
 
       <main id="top">
-        {/* Hero Section */}
-        <section className="hero-section">
-          <div className="container">
-            <h1 className="hero-title">SEASTAR TRADINGS</h1>
-            <p className="hero-subtitle">
-              Your Trusted Partner in Marine &amp; Industrial Supplies
-            </p>
-            <p className="hero-description">
-              SEASTAR TRADINGS is a professional trading and supply company specializing in marine, industrial, automotive, and workshop supplies. We are committed to delivering quality products, competitive pricing, and reliable sourcing solutions to meet our customers&apos; diverse needs.
-            </p>
-            <div className="hero-actions">
-              <a href="#contact" className="btn-primary-link">
-                Request a quotation
-              </a>
-              <a href="#products" className="btn-secondary-link">
-                Browse products
-              </a>
-            </div>
-          </div>
-        </section>
+        <Hero />
 
         {/* What We Supply Section */}
         <section id="products" className="section">
