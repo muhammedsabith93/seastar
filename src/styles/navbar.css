@@ -189,12 +189,28 @@
 }
 
 @media (max-width: 900px) {
-  .header-links {
-    display: none;
+  .header-inner {
+    flex-wrap: wrap;
+    gap: 10px 16px;
   }
 
-  .mobile-menu-btn {
-    display: inline-flex;
+  .header-links {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding-top: 8px;
+    border-top: 1px solid #e5e7eb;
+  }
+
+  [data-theme="dark"] .header-links {
+    border-top-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .mobile-menu-btn,
+  .mobile-drawer {
+    display: none !important;
   }
 }
 
