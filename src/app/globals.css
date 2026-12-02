@@ -27,22 +27,22 @@
 }
 
 [data-theme="dark"] .hero-section .container {
-  background-color: #112240;
-  border: 1px solid #1e3a5f;
+  background-color: #162a4a;
+  border: 1px solid #2b4c7e;
   border-radius: 12px;
 }
 
 [data-theme="dark"] .hero-title {
-  color: #035810;
+  color: #fffb00;
 }
 
 [data-theme="dark"] .hero-subtitle {
-  color: #027813;
+  color: #f3ff74;
   font-weight: 730;
 }
 
 [data-theme="dark"] .hero-description {
-  color: #05336e;
+  color: #ffffff;
   margin-top: 0.75rem;
 }
 
@@ -51,9 +51,11 @@
   color: #fbbf24;
 }
 
-[data-theme="dark"] .pillar-title,
+[data-theme="dark"] .pillar-title{
+  color: #fff88f;
+};
 [data-theme="dark"] .product-label {
-  color: #033465;
+  color: #090351;
 }
 
 [data-theme="dark"] #hours .section-lead {
@@ -94,7 +96,7 @@
 }
 
 [data-theme="dark"] .header-cta:hover {
-  background-color: #026b2c;
+  background-color: #ffffff;
   color: #ffffff;
 }
 
@@ -162,7 +164,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(255, 255, 255, 0.96);
+  background-color: rgba(25, 4, 75, 0.96);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--color-border);
 }
@@ -254,7 +256,7 @@ a {
 
 .hero-section .container {
   padding: 56px 40px;
-  background: linear-gradient(135deg, #e6effc 0%, #f1f6fe 55%, #e7f4ec 100%);
+  background: linear-gradient(135deg, #001c42 20%, #00003d 55%);
   border: 1px solid #d5e2f5;
   border-radius: 14px;
 }
