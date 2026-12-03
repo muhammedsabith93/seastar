@@ -1,7 +1,6 @@
 import "../styles/hero.css";
 
 const HERO_NAV_LINKS = [
-  { label: "Home", href: "#top" },
   { label: "Products", href: "#products" },
   { label: "About Us", href: "#why-us" },
   { label: "Working Hours", href: "#hours" },
