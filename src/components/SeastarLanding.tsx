@@ -98,7 +98,18 @@ export default function SeastarLanding() {
   const [isDark, setIsDark] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [showSplash, setShowSplash] = useState(true);
+  const [splashFading, setSplashFading] = useState(false);
   const [feedback, setFeedback] = useState<FeedbackState>({ type: "idle" });
+
+  useEffect(() => {
+    const fadeTimer = setTimeout(() => setSplashFading(true), 1400);
+    const hideTimer = setTimeout(() => setShowSplash(false), 1850);
+    return () => {
+      clearTimeout(fadeTimer);
+      clearTimeout(hideTimer);
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -238,6 +249,22 @@ export default function SeastarLanding() {
 
   return (
     <>
+      {showSplash && (
+        <div className={`splash-screen ${splashFading ? "is-fading" : ""}`} aria-hidden="true">
+          <div className="splash-content">
+            <img
+              src="/assets/splash-logo.png"
+              alt="Seastar Trading Logo"
+              className="splash-logo"
+            />
+            <p className="splash-title">SEASTAR TRADING</p>
+            <div className="splash-loader">
+              <div className="splash-loader-bar" />
+            </div>
+          </div>
+        </div>
+      )}
+
       <Navbar isDark={isDark} onToggleTheme={toggleTheme} />
 
       <main id="top">

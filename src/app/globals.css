@@ -421,6 +421,126 @@ a {
   }
 }
 
+#why-us {
+  background-color: #f1f5f9;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 64px 24px;
+}
+
+[data-theme="dark"] #why-us {
+  background-color: #0e223d;
+  border-top-color: #1e3a5f;
+  border-bottom-color: #1e3a5f;
+}
+
+#why-us .pillars-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-top: 28px;
+}
+
+#why-us .pillar-item {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #038738;
+  border-radius: 12px;
+  padding: 24px 20px;
+  box-shadow: 0 8px 20px rgba(11, 28, 43, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#why-us .pillar-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(11, 28, 43, 0.12);
+}
+
+[data-theme="dark"] #why-us .pillar-item {
+  background-color: #112240;
+  border-color: #1e3a5f;
+  border-top-color: #038738;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* Initial Loading / Splash Screen */
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.splash-screen.is-fading {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.splash-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+  animation: splashPop 0.6s ease-out both;
+}
+
+.splash-logo {
+  width: 150px;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 16px;
+}
+
+.splash-title {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #038738;
+}
+
+.splash-loader {
+  width: 160px;
+  height: 4px;
+  background-color: #e2e8f0;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.splash-loader-bar {
+  width: 45%;
+  height: 100%;
+  background-color: #038738;
+  border-radius: 9999px;
+  animation: splashSlide 1.1s ease-in-out infinite;
+}
+
+@keyframes splashPop {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes splashSlide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(240%);
+  }
+}
+
 [data-theme="dark"] .quote-form input,
 [data-theme="dark"] .quote-form textarea {
   color: #111827;
