@@ -1,10 +1,26 @@
 import "../styles/hero.css";
 
+const HERO_NAV_LINKS = [
+  { label: "Home", href: "#top" },
+  { label: "Products", href: "#products" },
+  { label: "About Us", href: "#why-us" },
+  { label: "Working Hours", href: "#hours" },
+  { label: "Location", href: "#find-us" },
+];
+
 export default function Hero() {
   return (
     <section className="hero-cinematic" aria-label="Seastar Tradings Overview">
       <div className="hero-bg-media" aria-hidden="true" />
       <div className="hero-bg-overlay" aria-hidden="true" />
+
+      <nav className="hero-mobile-nav" aria-label="Mobile Quick Navigation">
+        {HERO_NAV_LINKS.map((link) => (
+          <a key={link.label} href={link.href} className="hero-mobile-nav-link">
+            {link.label}
+          </a>
+        ))}
+      </nav>
 
       <div className="hero-content-wrap">
         <div className="hero-content-inner">

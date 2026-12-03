@@ -290,7 +290,11 @@ export default function SeastarLanding() {
                       <div className="product-image-wrap">
                         <img src={item.image} alt={item.alt} loading="lazy" />
                       </div>
-                      <h3 className="product-label">{item.category}</h3>
+                      <div className="product-card-body">
+                        <h3 className="product-label">{item.category}</h3>
+                        <p className="product-card-desc">{item.alt}</p>
+                        <span className="product-card-btn">Request Quote</span>
+                      </div>
                     </article>
                   ))}
                 </div>
