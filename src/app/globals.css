@@ -286,6 +286,97 @@ a {
 [data-theme="dark"] .scroll-top-btn:hover {
   background-color: #026b2c;
 }
+
+.products-carousel-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.products-grid {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  perspective: 1200px;
+  padding: 18px 12px 24px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-navy) transparent;
+  width: 100%;
+}
+
+.products-grid::-webkit-scrollbar {
+  height: 6px;
+}
+
+.products-grid::-webkit-scrollbar-thumb {
+  background-color: rgba(18, 49, 99, 0.35);
+  border-radius: 9999px;
+}
+
+.products-grid .product-card {
+  flex: 0 0 240px;
+  scroll-snap-align: center;
+  transform-style: preserve-3d;
+  box-shadow: 0 10px 24px rgba(11, 28, 43, 0.1);
+  transition: transform 0.35s ease, border-color 0.25s ease, box-shadow 0.35s ease;
+}
+
+.products-grid .product-card:hover,
+.products-grid .product-card:focus-visible {
+  transform: perspective(900px) rotateY(-6deg) translateZ(16px) scale(1.03);
+  box-shadow: 0 18px 34px rgba(11, 28, 43, 0.2);
+}
+
+.carousel-nav-btn {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  border: 1px solid var(--color-border);
+  background-color: #ffffff;
+  color: var(--color-navy);
+  font-size: 1.5rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(11, 28, 43, 0.12);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.carousel-nav-btn:hover {
+  background-color: #f1f5f9;
+  transform: scale(1.06);
+}
+
+[data-theme="dark"] .carousel-nav-btn {
+  background-color: #112240;
+  border-color: #2b4c7e;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .carousel-nav-btn:hover {
+  background-color: #1c3b54;
+}
+
+@media (max-width: 640px) {
+  .carousel-nav-btn {
+    display: none;
+  }
+
+  .products-grid .product-card {
+    flex: 0 0 210px;
+  }
+}
+
+[data-theme="dark"] .quote-form input,
+[data-theme="dark"] .quote-form textarea {
+  color: #111827;
+}
 .site-header {
   position: sticky;
   top: 0;

@@ -122,6 +122,17 @@ export default function SeastarLanding() {
 
   const contactSectionRef = useRef<HTMLElement>(null);
   const productsFieldRef = useRef<HTMLTextAreaElement>(null);
+  const productsTrackRef = useRef<HTMLDivElement>(null);
+
+  const scrollProducts = (direction: "prev" | "next") => {
+    const track = productsTrackRef.current;
+    if (!track) return;
+    const step = 300;
+    track.scrollBy({
+      left: direction === "next" ? step : -step,
+      behavior: "smooth",
+    });
+  };
 
   const selectCategory = (category: string) => {
     setProducts((prev) => {
@@ -255,24 +266,42 @@ export default function SeastarLanding() {
             </div>
 
             {filteredProducts.length > 0 ? (
-              <div className="products-grid">
-                {filteredProducts.map((item) => (
-                  <article
-                    key={item.category}
-                    className="product-card"
-                    data-category={item.category}
-                    tabIndex={0}
-                    role="button"
-                    aria-label={item.ariaLabel}
-                    onClick={() => selectCategory(item.category)}
-                    onKeyDown={(e) => handleCardKeyDown(e, item.category)}
-                  >
-                    <div className="product-image-wrap">
-                      <img src={item.image} alt={item.alt} loading="lazy" />
-                    </div>
-                    <h3 className="product-label">{item.category}</h3>
-                  </article>
-                ))}
+              <div className="products-carousel-wrap">
+                <button
+                  type="button"
+                  className="carousel-nav-btn carousel-prev"
+                  onClick={() => scrollProducts("prev")}
+                  aria-label="Scroll products left"
+                >
+                  ‹
+                </button>
+                <div ref={productsTrackRef} className="products-grid">
+                  {filteredProducts.map((item) => (
+                    <article
+                      key={item.category}
+                      className="product-card"
+                      data-category={item.category}
+                      tabIndex={0}
+                      role="button"
+                      aria-label={item.ariaLabel}
+                      onClick={() => selectCategory(item.category)}
+                      onKeyDown={(e) => handleCardKeyDown(e, item.category)}
+                    >
+                      <div className="product-image-wrap">
+                        <img src={item.image} alt={item.alt} loading="lazy" />
+                      </div>
+                      <h3 className="product-label">{item.category}</h3>
+                    </article>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  className="carousel-nav-btn carousel-next"
+                  onClick={() => scrollProducts("next")}
+                  aria-label="Scroll products right"
+                >
+                  ›
+                </button>
               </div>
             ) : (
               <p className="products-empty">
