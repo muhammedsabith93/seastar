@@ -103,7 +103,15 @@ export default function SeastarLanding() {
   const [feedback, setFeedback] = useState<FeedbackState>({ type: "idle" });
 
   useEffect(() => {
-    const fadeTimer = setTimeout(() => setSplashFading(true), 1400);
+    if (!window.location.hash) {
+      window.scrollTo(0, 0);
+    }
+    const fadeTimer = setTimeout(() => {
+      if (!window.location.hash) {
+        window.scrollTo(0, 0);
+      }
+      setSplashFading(true);
+    }, 1400);
     const hideTimer = setTimeout(() => setShowSplash(false), 1850);
     return () => {
       clearTimeout(fadeTimer);
