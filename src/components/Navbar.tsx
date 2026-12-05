@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import "../styles/navbar.css";
 
 interface NavbarProps {
@@ -22,8 +23,15 @@ export default function Navbar({ isDark, onToggleTheme }: NavbarProps) {
   return (
     <header className="site-header">
       <div className="header-inner">
-        <a href="#top" className="brand" aria-label="Seastar Tradings Home">
-          <img src="/assets/logo.png" alt="Sea Star Trading Logo" className="brand-logo" />
+        <a href="#top" className="brand" aria-label="SEASTAR TRADINGS Home">
+          <Image
+            src="/assets/logo.png"
+            alt="SEASTAR TRADINGS Logo"
+            width={49}
+            height={36}
+            priority
+            className="brand-logo"
+          />
           <span className="brand-name">SEASTAR TRADINGS</span>
         </a>
 
