@@ -1,12 +1,15 @@
 "use client";
 
 import { useRef, useState, useEffect, FormEvent, KeyboardEvent } from "react";
+import Image from "next/image";
 import Navbar from "./Navbar";
 import Hero from "./Hero";
 
 interface ProductItem {
   category: string;
   image: string;
+  width: number;
+  height: number;
   alt: string;
   ariaLabel: string;
 }
@@ -15,62 +18,82 @@ const PRODUCTS: ProductItem[] = [
   {
     category: "Lubricants",
     image: "/assets/images/lubricants.jpg",
-    alt: "Lubricants and motor oils",
+    width: 1200,
+    height: 896,
+    alt: "Industrial and marine lubricants, engine oils, and greases from SEASTAR TRADINGS",
     ariaLabel: "Request quote for Lubricants",
   },
   {
     category: "Bearings",
     image: "/assets/images/bearings.jpg",
-    alt: "Industrial stainless steel bearings",
+    width: 1000,
+    height: 667,
+    alt: "Industrial stainless steel bearings supplied by SEASTAR TRADINGS",
     ariaLabel: "Request quote for Bearings",
   },
   {
-    category: "Tools",
+    category: "Tools & Workshop Equipment",
     image: "/assets/images/tools.jpg",
-    alt: "Hand tools and workshop equipment",
-    ariaLabel: "Request quote for Tools",
+    width: 740,
+    height: 740,
+    alt: "Industrial hand tools and workshop equipment from SEASTAR TRADINGS",
+    ariaLabel: "Request quote for Tools and Workshop Equipment",
   },
   {
-    category: "Marine Equipments",
+    category: "Marine Supplies",
     image: "/assets/images/marine-equipment.jpg",
-    alt: "Marine propeller and marine bulkhead light",
-    ariaLabel: "Request quote for Marine equipment",
+    width: 978,
+    height: 648,
+    alt: "Marine supplies, vessel propeller, and marine bulkhead light",
+    ariaLabel: "Request quote for Marine Supplies",
   },
   {
     category: "Electrical Supplies",
     image: "/assets/images/electrical.jpg",
-    alt: "Electrical contactors, breakers, and wires",
-    ariaLabel: "Request quote for Electrical",
+    width: 896,
+    height: 1200,
+    alt: "Electrical contactors, circuit breakers, and industrial cables",
+    ariaLabel: "Request quote for Electrical Supplies",
   },
   {
     category: "Fasteners",
     image: "/assets/images/fasteners.jpg",
-    alt: "Stainless steel bolts, nuts, and washers",
+    width: 1024,
+    height: 1024,
+    alt: "Stainless steel bolts, nuts, washers, and industrial fasteners",
     ariaLabel: "Request quote for Fasteners",
   },
   {
-    category: "Paints&Coatings",
+    category: "Paints & Coatings",
     image: "/assets/images/paints.jpg",
-    alt: "Industrial and marine paints with brush",
-    ariaLabel: "Request quote for Paints",
+    width: 1024,
+    height: 1024,
+    alt: "Industrial and marine protective paints, coatings, and brush",
+    ariaLabel: "Request quote for Paints and Coatings",
   },
   {
-    category: "Automotive spare parts",
+    category: "Automotive Supplies",
     image: "/assets/images/car-spare-parts.png",
-    alt: "Automotive brake disc, pads, filters, and spark plugs",
-    ariaLabel: "Request quote for Car spare parts",
+    width: 632,
+    height: 316,
+    alt: "Automotive spare parts including brake disc, pads, filters, and spark plugs",
+    ariaLabel: "Request quote for Automotive Supplies",
   },
   {
-    category: "PVC pipes & fittings",
+    category: "PVC Pipes & Fittings",
     image: "/assets/images/pvc-pipes.jpg",
-    alt: "Industrial PVC pipes and plumbing fittings",
-    ariaLabel: "Request quote for PVC pipes and fittings",
+    width: 815,
+    height: 600,
+    alt: "Industrial PVC pipes, valves, and plumbing fittings",
+    ariaLabel: "Request quote for PVC Pipes and Fittings",
   },
   {
-    category: "Safety Equipments",
+    category: "Safety Equipment",
     image: "/assets/images/safety-items.jpg",
-    alt: "Personal protective equipment safety helmet, goggles, gloves, and vest",
-    ariaLabel: "Request quote for Safety items",
+    width: 463,
+    height: 451,
+    alt: "Personal protective safety equipment: helmet, goggles, gloves, and vest",
+    ariaLabel: "Request quote for Safety Equipment",
   },
 ];
 
@@ -111,8 +134,8 @@ export default function SeastarLanding() {
         window.scrollTo(0, 0);
       }
       setSplashFading(true);
-    }, 1400);
-    const hideTimer = setTimeout(() => setShowSplash(false), 1850);
+    }, 500);
+    const hideTimer = setTimeout(() => setShowSplash(false), 850);
     return () => {
       clearTimeout(fadeTimer);
       clearTimeout(hideTimer);
@@ -260,12 +283,15 @@ export default function SeastarLanding() {
       {showSplash && (
         <div className={`splash-screen ${splashFading ? "is-fading" : ""}`} aria-hidden="true">
           <div className="splash-content">
-            <img
+            <Image
               src="/assets/splash-logo.png"
-              alt="Seastar Trading Logo"
+              alt="SEASTAR TRADINGS Logo"
+              width={120}
+              height={88}
+              priority
               className="splash-logo"
             />
-            <p className="splash-title">SEASTAR TRADING</p>
+            <p className="splash-title">SEASTAR TRADINGS</p>
             <div className="splash-loader">
               <div className="splash-loader-bar" />
             </div>
@@ -323,7 +349,14 @@ export default function SeastarLanding() {
                       onKeyDown={(e) => handleCardKeyDown(e, item.category)}
                     >
                       <div className="product-image-wrap">
-                        <img src={item.image} alt={item.alt} loading="lazy" />
+                        <Image
+                          src={item.image}
+                          alt={item.alt}
+                          width={item.width}
+                          height={item.height}
+                          sizes="(max-width: 640px) 80vw, 280px"
+                          loading="lazy"
+                        />
                       </div>
                       <div className="product-card-body">
                         <h3 className="product-label">{item.category}</h3>
@@ -428,7 +461,7 @@ We prioritize quick quotations, clear communication, and timely delivery to ensu
             <div className="map-box">
               <iframe
                 className="map-iframe"
-                title="Seastar Tradings Location Map"
+                title="SEASTAR TRADINGS Location Map"
                 src="https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s26.706788,50.0645255!6i16!3m1!1sen!5m1!1sen"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -462,11 +495,11 @@ We prioritize quick quotations, clear communication, and timely delivery to ensu
               <div className="contact-item">
                 <span className="contact-label">ADDRESS</span>
                 <p className="contact-value">
-                  3437, 10 STREET,
+                  3450 Al Amir Muhammad Ibn Abdul Aziz,
                   <br />
-                  Ad Danah District, 6810,
+                  Ad Danah, Ras Tanura 32817,
                   <br />
-                  Ras Tanurah, 32817, Kingdom of Saudi Arabia
+                  Saudi Arabia
                 </p>
               </div>
             </div>
@@ -564,7 +597,15 @@ We prioritize quick quotations, clear communication, and timely delivery to ensu
       <footer className="site-footer">
         <div className="container">
           <p className="footer-text">
-            &copy; {currentYear} Seastar Trading. Your one-stop shop for industrial &amp; marine supplies.
+            &copy; {currentYear} SEASTAR TRADINGS. Your trusted partner for marine, industrial,
+            automotive &amp; workshop supplies in Ras Tanura, Saudi Arabia.{" "}
+            <a href="#products" style={{ color: "inherit", textDecoration: "underline" }}>
+              Browse Products
+            </a>{" "}
+            |{" "}
+            <a href="#contact" style={{ color: "inherit", textDecoration: "underline" }}>
+              Request a Quote
+            </a>
           </p>
         </div>
       </footer>

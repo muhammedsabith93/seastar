@@ -12,11 +12,13 @@
 .hero-bg-media {
   position: absolute;
   inset: 0;
-  background-image: url("/assets/images/hero-bg.jpg");
-  background-size: cover;
-  background-position: center;
   transform: scale(1.03);
   animation: heroBgZoom 18s ease-in-out infinite alternate;
+}
+
+.hero-bg-img {
+  object-fit: cover;
+  object-position: center;
 }
 
 .hero-bg-overlay {
