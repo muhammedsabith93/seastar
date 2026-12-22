@@ -482,9 +482,7 @@ We prioritize quick quotations, clear communication, and timely delivery to ensu
             <div className="contact-details">
               <div className="contact-item">
                 <span className="contact-label">PHONE</span>
-                <a href="tel:+966502902860" className="contact-value">
-                  +966 50 290 2860
-                </a>
+              
               </div>
               <div className="contact-item">
                 <span className="contact-label">EMAIL</span>
