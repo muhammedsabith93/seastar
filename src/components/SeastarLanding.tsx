@@ -481,7 +481,7 @@ We prioritize quick quotations, clear communication, and timely delivery to ensu
 
             <div className="contact-details">
               <div className="contact-item">
-                <span className="contact-label">PHONE</span>
+               
               
               </div>
               <div className="contact-item">
